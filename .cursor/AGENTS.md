@@ -8,6 +8,7 @@ Pairs with [`execution_plan.md`](execution_plan.md).
 
 - **Goal:** A **notebook-first** portfolio that walks the **full AI build lifecycle** in clear stages—document parsing, embeddings, evaluations, retrieval/RAG, agents, etc.—so developers can see **what matters at each step** without a monolithic “pipeline framework.”
 - **Constraint:** Each stage has **many** possible techniques; we do **not** implement everything. **Research docs** map the landscape; **notebooks** implement only **approved** buckets (representative demos, not an exhaustive benchmark lab).
+- **Stack:** **Open source and free** for implemented code—OSS dependencies, no required paid APIs or proprietary-only tools unless the maintainer explicitly opts in for a milestone.
 - **Data:** Avoid bloating git with PDFs and blobs—**pinned fetch** into **`data/.cache/`** + manifest when demos need files.
 - **Process:** **Research → maintainer approval → implementation** per stage so scope is agreed before code lands; **plan-first** is valid (docs without scripts) until approval or an explicit infra ask.
 - **Inspiration:** Collections like [Documents-Parsing-Lab](https://github.com/AdemBoukhris457/Documents-Parsing-Lab)-style notebooks, organized by **lifecycle chapter** rather than one flat list of tools.
@@ -67,6 +68,7 @@ The research markdown file is where the **landscape** lives; the **blocks + reco
 | Lint / test | **Ruff** + **pytest** |
 | Branches | `feat/<slug>` → PR → `main` |
 | License | **MIT** |
+| Implemented stack | **Open source and free** (local/OSS inference; paid APIs only if maintainer opts in) |
 
 ---
 

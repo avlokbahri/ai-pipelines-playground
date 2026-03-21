@@ -2,6 +2,8 @@
 
 Notebook-first exploration of the **AI build lifecycle** (document handling, embeddings, retrieval/RAG, evaluation, and related stages) with clear boundaries: **research and maintainer sign-off** before heavy implementation.
 
+**Implementation default:** **Open source and free**—notebooks and library code use OSS you can run locally without paid APIs, unless a maintainer explicitly approves a different slice.
+
 ## Where to start
 
 - **RAG blocks + techniques (taxonomy, OSS options, notebook policy):** [`docs/research/rag-blocks-and-techniques.md`](docs/research/rag-blocks-and-techniques.md)

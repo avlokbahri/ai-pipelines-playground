@@ -2,6 +2,8 @@
 
 This document is the **research source** for which **blocks** exist in a typical retrieval-augmented generation (RAG) system, which **OSS-oriented techniques** apply per block, and how **notebooks** might map to techniques. **Maintainer sign-off** (see checklist at end) freezes the matrix before implementation.
 
+**Default implementation policy:** Whatever lands in **notebooks, `src/`, and `scripts/`** must be **open source and free to run**—permissive or copyleft OSS on PyPI/GitHub, local or self-hosted inference, **no paid APIs or proprietary-only dependencies** unless the maintainer explicitly opts in for a slice. Research tables may still list commercial or hosted options as *deferred* for comparison.
+
 ---
 
 ## Scope
@@ -9,7 +11,7 @@ This document is the **research source** for which **blocks** exist in a typical
 **In scope (this repo’s mental model):**
 
 - A **reference RAG pipeline**: ingest documents → normalize/parse → chunk → embed → index → retrieve (optionally rerank) → assemble context → generate an answer with traceability where possible.
-- **OSS-first** options and widely deployed patterns; commercial APIs may be listed as *deferred* unless explicitly approved.
+- **OSS-first** options and widely deployed patterns; commercial or paid APIs appear only as *deferred* in research tables—not in default implementations.
 - **Notebook-first** demos: each approved technique slice gets a clear home under `notebooks/<Chapter>/` once sign-off is recorded.
 
 **Out of scope for v1 unless added to scope explicitly:**
@@ -47,7 +49,7 @@ Blocks are ordered roughly in **data flow** order. Dependencies list **upstream 
 
 ## Per-block techniques
 
-OSS-first; **Notebook candidate** is a proposal until sign-off.
+**OSS + free for anything implemented:** shortlisted rows for notebooks/code use libraries and models you can run without a paid subscription or mandatory cloud API. **Notebook candidate** is a proposal until sign-off.
 
 ### B1 — Ingestion / connectors
 
@@ -144,6 +146,7 @@ OSS-first; **Notebook candidate** is a proposal until sign-off.
 
 ## Notebook policy (proposal)
 
+- **Stack:** all implemented notebooks follow the **open source and free** policy above (local `sentence-transformers`, Ollama/llama.cpp-style generation, etc.—not OpenAI/Cohere-only paths unless explicitly approved).
 - **Embeddings (B4):** one notebook per **shortlisted** OSS embedding model (e.g. 5–6 models), plus optional **one** comparison notebook or README table summarizing latency/dimensionality on a fixed snippet set.
 - **Parsing (B2) / chunking (B3):** one notebook per **approved** format or chunking strategy slice (avoid unbounded proliferation).
 - **Index (B5):** at most **two** store families in v1 unless sign-off expands (e.g. FAISS + one persisted option).
@@ -163,6 +166,7 @@ All policies are **defaults**; **maintainer sign-off** overrides.
 - [ ] **Technique shortlist** — Per block, which rows are **in** for the next implementation milestone.
 - [ ] **Notebook policy** — Embeddings-per-model rule and caps on B2/B3/B5 accepted.
 - [ ] **Implementation order** — Which blocks get notebooks first (e.g. B2→B4→B5→B6→B12 before B10).
+- [ ] **OSS + free** — Confirmed: implemented work stays open source and free to run; any paid/proprietary path is explicitly out of scope or listed as a future opt-in.
 
 **Recorded by:** name / date / PR link (optional):
 

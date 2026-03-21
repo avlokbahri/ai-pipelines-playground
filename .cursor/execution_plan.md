@@ -10,6 +10,8 @@ The **published** product checklist (when committed) is [`docs/stage-register.md
 
 **Non-goals:** Exhaustive coverage of all tools; large binary fixtures in git; implementing new stages before **research + approval**.
 
+**Implementation default:** **Open source and free**—merged notebooks and code use OSS and avoid required paid APIs unless the maintainer opts in (see [`docs/research/rag-blocks-and-techniques.md`](../docs/research/rag-blocks-and-techniques.md)).
+
 **How:** [`AGENTS.md`](AGENTS.md) opens with the same problem framing; [`docs/stage-register.md`](../docs/stage-register.md) lists stages and status.
 
 ## What we’re building

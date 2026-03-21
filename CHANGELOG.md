@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Documented **open source and free** as the default for all implemented notebooks and code (research may still list deferred commercial options).
+
 ### Added
 
 - `docs/research/rag-blocks-and-techniques.md` — RAG block taxonomy (B1–B12), OSS-oriented technique tables, notebook policy, maintainer sign-off checklist.
