@@ -1,39 +1,23 @@
 # ai-pipelines-playground
 
-Build and understand production-grade RAG systems, one stage at a time.
+Notebook-first ML/AI systems repository.
 
-This repository is a notebook-first guide to the full Retrieval-Augmented Generation lifecycle: ingestion, parsing, chunking, embeddings, retrieval, reranking, context assembly, generation, grounding, evaluation, monitoring, and end-to-end RAG architectures.
+## Scope
 
-The goal is practical learning: every stage focuses on real implementation choices, measurable tradeoffs, and runnable examples.
+Current implementation: **Retrieval-Augmented Generation (RAG)**.
 
-## Why this repo is useful
+This repository is organized as a sequential RAG pipeline so each stage can be studied and run independently.
 
-- It is structured as a learning journey from foundations to advanced architectures.
-- It compares techniques with the same data so differences are visible, not theoretical.
-- It is designed for builders who want both understanding and working prototypes.
+## Repository layout
 
-## What you will find
-
-The project is organized into 14 stages:
-
-| Stage Group | Stages |
+| Stage group | Directories |
 |---|---|
-| **Foundation pipeline** | Ingestion → Parsing → Chunking → Embedding → Indexing |
-| **Query pipeline** | Query processing → Retrieval → Reranking → Context assembly → Generation |
-| **Trust and measurement** | Grounding & citations → Evaluation |
-| **Production readiness** | Feedback & monitoring → End-to-end RAG architectures |
+| **Foundation pipeline** | `01_ingestion` -> `02_parsing` -> `03_chunking` -> `04_embedding` -> `05_indexing` |
+| **Query pipeline** | `06_query_processing` -> `07_retrieval` -> `08_reranking` -> `09_context_assembly` -> `10_generation` |
+| **Trust and measurement** | `11_grounding_citations` -> `12_evaluation` |
+| **Production readiness** | `13_feedback_monitoring` -> `14_rag_architectures` |
 
-## Notebook structure
-
-Each stage contains:
-
-- a `README.md` that helps readers choose the right approach,
-- focused notebooks that explain when to use a technique,
-- runnable code with concrete outputs.
-
-Current stage directories:
-
-```
+```text
 rag_baseline/
 ├── 01_ingestion/
 ├── 02_parsing/
@@ -51,24 +35,56 @@ rag_baseline/
 └── 14_rag_architectures/
 ```
 
-## Naming direction (`rag_baseline`)
+## Why each stage matters
 
-Using `rag_baseline` in notebook names is a good idea when a notebook represents the default production starting point.
+### 1) Foundation pipeline
 
-Recommended convention:
+- **`01_ingestion`**: consistent ingestion prevents silent data gaps and stale knowledge.
+- **`02_parsing`**: extraction quality sets the ceiling for everything downstream.
+- **`03_chunking`**: chunk boundaries directly impact recall, precision, and context fit.
+- **`04_embedding`**: embedding choice controls semantic matching quality and cost.
+- **`05_indexing`**: index design determines query latency, scale, and retrieval behavior.
 
-- `01_rag_baseline.ipynb` for the canonical starting implementation in a stage.
-- Keep specialized notebooks as explicit technique names (for example, `02_hybrid_rrf.ipynb`, `03_agentic_rag.ipynb`).
+Output of this phase: searchable corpus artifacts ready for query-time retrieval.
 
-This keeps onboarding clear without losing specificity.
+### 2) Query pipeline
 
-## Stack
+- **`06_query_processing`**: better query formulations improve retrieval before model generation.
+- **`07_retrieval`**: retrieval quality is the core driver of factual answer quality.
+- **`08_reranking`**: reranking improves relevance ordering and reduces noisy context.
+- **`09_context_assembly`**: structured context packing prevents token waste and truncation errors.
+- **`10_generation`**: model and prompting choices shape answer quality, style, and latency.
 
-Open-source first. Local inference and OSS tools are preferred.
+Output of this phase: grounded answer draft based on retrieved evidence.
+
+### 3) Trust and measurement
+
+- **`11_grounding_citations`**: citations and faithfulness checks make outputs auditable.
+- **`12_evaluation`**: metrics turn pipeline changes into measurable decisions instead of guesswork.
+
+Output of this phase: measurable quality signals (faithfulness/relevance/retrieval metrics).
+
+### 4) Production readiness
+
+- **`13_feedback_monitoring`**: feedback and drift signals expose regressions after deployment.
+- **`14_rag_architectures`**: architecture patterns map different reliability/complexity tradeoffs.
+
+Output of this phase: deployment-ready patterns and iterative quality controls.
+
+## Running and validation
+
+Execution and testing guidance is kept at the stage level so commands and prerequisites stay close to each notebook set.  
+Start with the `README.md` inside each `rag_baseline/<stage>/` directory.
 
 ## Data policy
 
-Large source files are not committed. Document manifests live in `data/manifests/`, and downloaded artifacts are cached in `data/.cache/` (gitignored).
+Large source files are not committed.  
+Document manifests live in `data/manifests/`, and downloaded artifacts are cached in `data/.cache/` (gitignored).
+
+## Roadmap
+
+- Additional ML/AI tracks will be added alongside RAG.
+- Structure remains stage-based with runnable artifacts.
 
 ## License
 
