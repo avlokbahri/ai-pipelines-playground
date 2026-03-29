@@ -2,6 +2,10 @@
 
 End-to-end **Retrieval-Augmented Generation (RAG)** notebooks organized by pipeline stage. Each folder is one lifecycle chapter: read its `README.md` for what the stage means, which techniques exist, and how to pick a notebook.
 
+## How notebooks are organized
+
+Each numbered notebook focuses on **one technique or tool** so you can compare approaches without switching contexts mid-notebook. Per-stage READMEs list those notebooks in a **Notebooks in this repo** table, then a **How to choose** diagram for decision flow.
+
 ## Pipeline overview
 
 Stages run in order: documents are **ingested** and **parsed**, split into **chunks**, turned into **embeddings**, stored in **indexes**, then at query time the **query** is processed, **candidates retrieved** and **reranked**, **context** is assembled, and an LLM **generates** an answer. **Grounding**, **evaluation**, and **monitoring** close the loop; **architecture** notebooks compose full patterns.

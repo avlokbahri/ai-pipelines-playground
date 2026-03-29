@@ -11,7 +11,14 @@ Even good chunks fail if they are **ordered badly, truncated oddly, or padded wi
 - **Formatting** — chunk IDs, source labels, and separators for traceability and parsing.
 - **Prompt templates** — stable system/user structure for reproducible outputs.
 
-Each notebook goes deep on one approach so readers can evaluate tradeoffs without context switching.
+## Notebooks in this repo
+
+| Notebook | Technique | When to reach for it |
+|----------|-----------|---------------------|
+| `01_token_budgeting` | Token counting + truncation | Always — prevent context overflow and wasted budget |
+| `02_position_optimization` | Strategic chunk ordering | When LLMs miss content in the middle of context windows |
+| `03_chunk_formatting` | Separators, metadata, chunk IDs | Always — structured context improves generation quality |
+| `04_prompt_templates` | System + user prompt design | Always — the foundation of consistent generation |
 
 ## How to choose
 
@@ -27,15 +34,6 @@ graph TD
     D -->|Yes| D1[03 Chunk Formatting — separators, metadata, IDs]
     E -->|Yes| E1[04 Prompt Templates — system + user prompt architecture]
 ```
-
-## Technique summary
-
-| Notebook | Technique | When to reach for it |
-|----------|-----------|---------------------|
-| `01_token_budgeting` | Token counting + truncation | Always — prevent context overflow and wasted budget |
-| `02_position_optimization` | Strategic chunk ordering | When LLMs miss content in the middle of context windows |
-| `03_chunk_formatting` | Separators, metadata, chunk IDs | Always — structured context improves generation quality |
-| `04_prompt_templates` | System + user prompt design | Always — the foundation of consistent generation |
 
 ## Practical defaults
 

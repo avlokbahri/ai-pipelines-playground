@@ -61,8 +61,6 @@ Beyond “build an index once”: **versioning**, **deduplication**, **rebuild v
 | `08_bm25_keyword` | rank_bm25 | **Sparse** keyword index — complements dense retrieval for hybrid pipelines. |
 | `09_index_management` | Patterns | Operational concerns: lifecycle, dedup, multi-tenant, versioning — not a single vendor API. |
 
-Each notebook goes deep on one approach so you can compare tradeoffs without switching tools mid-cell.
-
 ## How to choose
 
 ```mermaid

@@ -12,7 +12,7 @@ Ingestion is not “ML” by itself, but it defines **what the knowledge base ac
 - **HTTP / remote fetch** — needed for web or API-backed sources; must handle failures, caching, and rate limits.
 - **Connectors and loaders** — patterns for plugging in buckets, feeds, or databases (same idea: normalize to files or records the parser can consume).
 
-## Notebooks
+## Notebooks in this repo
 
 | Notebook | Focus |
 |----------|--------|

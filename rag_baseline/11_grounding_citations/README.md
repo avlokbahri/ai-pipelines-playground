@@ -10,7 +10,13 @@ Grounding makes answers **traceable to evidence**: citations, validation that re
 - **Citation validation** — post-process to ensure links resolve to real passages.
 - **Faithfulness checks** — claim-level verification against retrieved context.
 
-Each notebook goes deep on one approach so readers can evaluate tradeoffs without context switching.
+## Notebooks in this repo
+
+| Notebook | Technique | When to reach for it |
+|----------|-----------|---------------------|
+| `01_inline_citations` | Chunk ID references in output | Always — minimal cost, enables source tracing |
+| `02_citation_validation` | Post-generation citation verification | When citations must be verifiable (legal, medical, enterprise) |
+| `03_faithfulness_check` | Claim-by-claim context verification | When accuracy is critical — catches hallucinated claims |
 
 ## How to choose
 
@@ -24,14 +30,6 @@ graph TD
     C -->|Yes| C1[02 Citation Validation — post-process to verify source links]
     D -->|Yes| D1[03 Faithfulness Check — verify claims against context]
 ```
-
-## Technique summary
-
-| Notebook | Technique | When to reach for it |
-|----------|-----------|---------------------|
-| `01_inline_citations` | Chunk ID references in output | Always — minimal cost, enables source tracing |
-| `02_citation_validation` | Post-generation citation verification | When citations must be verifiable (legal, medical, enterprise) |
-| `03_faithfulness_check` | Claim-by-claim context verification | When accuracy is critical — catches hallucinated claims |
 
 ## Practical defaults
 
