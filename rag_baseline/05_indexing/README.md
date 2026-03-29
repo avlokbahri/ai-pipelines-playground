@@ -1,6 +1,65 @@
 # Stage 05 — Indexing & Storage
 
-Store embeddings in searchable indexes. Each notebook goes deep on one approach so readers can evaluate tradeoffs without context switching.
+Store embeddings (and optional keyword indices) so queries can **search the corpus without rereading every document**.
+
+## What this stage means in RAG
+
+**Indexing** is the step that turns offline work (chunks, vectors, metadata) into a **query-time structure**: a map from “query” to “likely relevant chunks.” Without it, retrieval would degenerate to brute-force scans or ad hoc file reads. In practice you precompute:
+
+- dense vector indices for semantic nearest-neighbor search;
+- optional **sparse** (keyword) indices for exact tokens, SKUs, and hybrid fusion with dense search;
+- **metadata** and payloads for filtering (time, tenant, document type).
+
+Downstream retrieval (Stage 07) assumes this stage produced something you can **search** and **filter** quickly at scale.
+
+## Technique landscape
+
+Rough groups (not mutually exclusive — production often combines them):
+
+### Vector search algorithms (FAISS)
+
+Libraries like **FAISS** implement *how* distance search is computed on a matrix of vectors:
+
+| Idea | Meaning |
+|------|--------|
+| **Exact (Flat)** | Compare the query to every vector — best recall, linear cost in corpus size. |
+| **IVF (Inverted File)** | Cluster vectors; search only a few clusters — much faster, approximate (tunable recall). |
+| **HNSW** | Multi-layer graph navigation — strong speed/recall on many workloads; higher memory use. |
+
+Use FAISS when you want **algorithm-level control** and in-process search without standing up a database.
+
+### Vector databases and embedded stores
+
+These add **persistence, APIs, metadata, and often multi-tenant ops**:
+
+| Idea | Meaning |
+|------|--------|
+| **Embedded / local first** | Process runs in-app; good for demos and single-node workflows. |
+| **Server vector DB** | Separate service — scaling, replication, auth, and heavy filtering. |
+| **Columnar / lake-friendly** | Store vectors next to tables or files (e.g. object storage patterns). |
+| **Postgres + pgvector** | One database for relational rows and vectors when the org already runs Postgres. |
+
+### Keyword (sparse) index — BM25
+
+**BM25** is a classical lexical relevance score. In RAG it is often combined with dense vectors (**hybrid** retrieval): vectors catch paraphrases; keywords catch exact matches (names, codes). Stage 08 in this repo assumes you may have both dense and sparse signals available.
+
+### Index management
+
+Beyond “build an index once”: **versioning**, **deduplication**, **rebuild vs incremental**, **multi-tenant** isolation, and **migration** when embeddings or chunking change. Poor ops here show up as silent staleness or duplicated documents in results.
+
+## Notebooks in this repo
+
+| Notebook | Tool | What it is |
+|----------|------|------------|
+| `01_faiss_flat` | FAISS `IndexFlatIP` | **Exact** inner-product search — strongest baseline for small/medium corpora; no approximation. |
+| `02_faiss_ivf` | FAISS `IndexIVFFlat` | **IVF** — partition vectors into clusters and probe only a subset; much faster at scale, approximate. |
+| `03_faiss_hnsw` | FAISS `IndexHNSWFlat` | **HNSW** graph ANN — often best speed/recall tradeoff in-process; higher RAM. |
+| `04_chromadb` | ChromaDB | Embedded vector store — low setup, persistence, metadata; good default for app-style prototypes. |
+| `05_qdrant` | Qdrant | Production-oriented vector DB — payloads, filtering, scaling patterns. |
+| `06_lancedb` | LanceDB | Embedded/columnar style storage — serverless-friendly, versioning-oriented workflows. |
+| `07_pgvector` | pgvector | Vectors inside **PostgreSQL** — unify app data and embeddings when Postgres is already central. |
+| `08_bm25_keyword` | rank_bm25 | **Sparse** keyword index — complements dense retrieval for hybrid pipelines. |
+| `09_index_management` | Patterns | Operational concerns: lifecycle, dedup, multi-tenant, versioning — not a single vendor API. |
 
 ## How to choose
 
@@ -26,20 +85,6 @@ graph TD
     B1 --> F[09 Index Management — versioning, dedup, multi-tenant]
     C2 --> F
 ```
-
-## Index summary
-
-| Notebook | Tool | When to reach for it |
-|----------|------|---------------------|
-| `01_faiss_flat` | FAISS IndexFlatIP | Exact nearest neighbor — baseline, small corpora (<100K vectors) |
-| `02_faiss_ivf` | FAISS IndexIVFFlat | Approximate NN — 10-100x faster, good recall at scale |
-| `03_faiss_hnsw` | FAISS IndexHNSWFlat | Graph-based ANN — best recall/speed trade-off for production |
-| `04_chromadb` | ChromaDB | Simple persistent vector store — zero config, embedded mode |
-| `05_qdrant` | Qdrant | Production vector DB — filtering, payloads, horizontal scaling |
-| `06_lancedb` | LanceDB | Serverless columnar vectors — no server, embedded, versioned |
-| `07_pgvector` | pgvector | SQL + vectors — when you already have Postgres |
-| `08_bm25_keyword` | rank_bm25 | Sparse keyword index — for hybrid dense+sparse retrieval |
-| `09_index_management` | Patterns | Versioning, dedup, multi-tenant — operational concerns |
 
 ## Practical defaults
 

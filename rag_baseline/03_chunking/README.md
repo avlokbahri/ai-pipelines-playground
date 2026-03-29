@@ -1,6 +1,27 @@
 # Stage 03 — Text Chunking
 
-Split parsed text into retrieval-optimized chunks. Each notebook goes deep on one approach so readers can evaluate tradeoffs without context switching.
+## What this stage means in RAG
+
+Chunking defines the **atomic units of retrieval**. Too large: noise and wasted context window. Too small: concepts split across chunks and missed by embedding search. Overlap and boundaries directly affect recall@k and what the generator sees.
+
+## Technique landscape
+
+- **Fixed-size** — predictable and cheap; weak when semantics span window boundaries.
+- **Recursive / sentence-aware** — respects natural breaks before character limits.
+- **Semantic** — split when topic similarity shifts (good for unstructured prose).
+- **Hierarchical** — parent/child chunks for long structured documents.
+- **Metadata enrichment** — headings, dedup keys, and labels that improve filtering and display.
+
+## Notebooks in this repo
+
+| Notebook | Strategy | When to reach for it |
+|----------|----------|---------------------|
+| `01_fixed_size` | Fixed N chars + overlap | Token-budget control, baselines, simple pipelines |
+| `02_recursive_character` | LangChain recursive splitter | **General-purpose default.** Respects paragraph > sentence > word boundaries. |
+| `03_sentence_based` | NLTK sentence grouping | Precision-sensitive Q&A where no sentence should be cut |
+| `04_semantic_chunking` | Embedding similarity breaks | Unstructured text (transcripts, conversations) where topic shifts don't align with paragraphs |
+| `05_hierarchical_chunking` | Section → parent/child chunks | Structured documents (papers, reports, manuals) — index small, return large |
+| `06_metadata_enrichment` | Heading paths, summaries, dedup | **Always apply.** Heading-path prepend is free and improves retrieval 10-15%. |
 
 ## How to choose
 
@@ -24,17 +45,6 @@ graph TD
     C1 --> E
     D1 --> E
 ```
-
-## Strategy summary
-
-| Notebook | Strategy | When to reach for it |
-|----------|----------|---------------------|
-| `01_fixed_size` | Fixed N chars + overlap | Token-budget control, baselines, simple pipelines |
-| `02_recursive_character` | LangChain recursive splitter | **General-purpose default.** Respects paragraph > sentence > word boundaries. |
-| `03_sentence_based` | NLTK sentence grouping | Precision-sensitive Q&A where no sentence should be cut |
-| `04_semantic_chunking` | Embedding similarity breaks | Unstructured text (transcripts, conversations) where topic shifts don't align with paragraphs |
-| `05_hierarchical_chunking` | Section → parent/child chunks | Structured documents (papers, reports, manuals) — index small, return large |
-| `06_metadata_enrichment` | Heading paths, summaries, dedup | **Always apply.** Heading-path prepend is free and improves retrieval 10-15%. |
 
 ## Practical defaults
 

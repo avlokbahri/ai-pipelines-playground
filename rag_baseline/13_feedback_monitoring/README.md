@@ -1,6 +1,24 @@
 # Stage 13 — Feedback & Monitoring
 
-Keep your RAG system healthy over time. Production systems drift — new documents, evolving queries, corrupted ingestions. Without continuous measurement, accuracy degrades silently. Each notebook goes deep on one approach so readers can evaluate tradeoffs without context switching.
+## What this stage means in RAG
+
+After launch, **data and usage change**. Monitoring tracks quality over time; drift detection catches embedding or query distribution shifts; user feedback and regression sweeps surface failures before they dominate traffic.
+
+## Technique landscape
+
+- **Time-windowed quality metrics** — same KPIs as evaluation, sliced by day/week.
+- **Drift** — embeddings and query statistics moving away from training baselines.
+- **Explicit feedback** — thumbs, corrections, or escalation signals.
+- **Scheduled regression** — golden-set runs on deploy or cron.
+
+## Notebooks in this repo
+
+| Notebook | Technique | When to reach for it |
+|----------|-----------|---------------------|
+| `01_quality_monitoring` | Metric tracking over time | Always — the foundation of production observability |
+| `02_drift_detection` | Distribution shift detection | When your corpus or query patterns change regularly |
+| `03_user_feedback` | Thumbs up/down, explicit signals | Any user-facing system — the most direct quality signal |
+| `04_regression_sweeps` | Automated golden-set evaluation | CI/CD — catch regressions before they reach users |
 
 ## How to choose
 
@@ -16,15 +34,6 @@ graph TD
     D -->|Yes| D1[03 User Feedback — collect and analyze user signals]
     E -->|Yes| E1[04 Regression Sweeps — automated quality checks on schedule]
 ```
-
-## Technique summary
-
-| Notebook | Technique | When to reach for it |
-|----------|-----------|---------------------|
-| `01_quality_monitoring` | Metric tracking over time | Always — the foundation of production observability |
-| `02_drift_detection` | Distribution shift detection | When your corpus or query patterns change regularly |
-| `03_user_feedback` | Thumbs up/down, explicit signals | Any user-facing system — the most direct quality signal |
-| `04_regression_sweeps` | Automated golden-set evaluation | CI/CD — catch regressions before they reach users |
 
 ## Practical defaults
 

@@ -1,6 +1,24 @@
 # Stage 07 — Retrieval
 
-Fetch candidate chunks for a given query. Each notebook goes deep on one approach so readers can evaluate tradeoffs without context switching.
+## What this stage means in RAG
+
+Retrieval is the **evidence-fetching** step: given a query (and indices from Stage 05), return a ranked list of chunks the generator may use. This stage usually dominates factual correctness: if the right passage is not in top-k, the model cannot ground on it.
+
+## Technique landscape
+
+- **Dense** — vector similarity alone; strong for paraphrase, weak on exact tokens.
+- **Hybrid (e.g. dense + BM25 + fusion)** — combines semantic and lexical signals.
+- **Adaptive** — adjust fusion or routing by query class.
+- **Multi-hop** — iterative retrieval when one pass is insufficient.
+
+## Notebooks in this repo
+
+| Notebook | Strategy | When to reach for it |
+|----------|----------|---------------------|
+| `01_dense_retrieval` | Vector cosine similarity | Baseline semantic search — good default for most queries |
+| `02_hybrid_rrf` | Dense + BM25 + RRF | **Production standard.** Every production write-up uses hybrid. |
+| `03_adaptive_retrieval` | Query-classified weight shifting | Mixed workloads — +8.3% recall reported by adjusting weights per query type |
+| `04_multi_hop` | Iterative retrieval with context accumulation | Complex multi-part questions that need progressive context gathering |
 
 ## How to choose
 
@@ -16,15 +34,6 @@ graph TD
     D -->|Yes| D1[03 Adaptive — classify query type, shift fusion weights]
     E -->|Yes| E1[04 Multi-Hop — iterative retrieval for complex questions]
 ```
-
-## Strategy summary
-
-| Notebook | Strategy | When to reach for it |
-|----------|----------|---------------------|
-| `01_dense_retrieval` | Vector cosine similarity | Baseline semantic search — good default for most queries |
-| `02_hybrid_rrf` | Dense + BM25 + RRF | **Production standard.** Every production write-up uses hybrid. |
-| `03_adaptive_retrieval` | Query-classified weight shifting | Mixed workloads — +8.3% recall reported by adjusting weights per query type |
-| `04_multi_hop` | Iterative retrieval with context accumulation | Complex multi-part questions that need progressive context gathering |
 
 ## Practical defaults
 

@@ -1,6 +1,26 @@
 # Stage 12 — Evaluation
 
-Measure retrieval quality and generation quality. Reliable improvement starts with clear measurement. Each notebook goes deep on one approach so readers can evaluate tradeoffs without context switching.
+## What this stage means in RAG
+
+Evaluation turns subjective “feels better” into **repeatable metrics**: fixed datasets, retrieval scores, and RAG-specific generation measures. It is how you know whether a chunking, embedding, or retrieval change actually helped.
+
+## Technique landscape
+
+- **Golden sets** — curated question–answer or question–document relevance pairs.
+- **Retrieval metrics** — recall@k, nDCG, MRR on labeled candidates.
+- **RAG frameworks** — RAGAS-style faithfulness and relevance bundles.
+- **Test integration** — harnesses that plug into CI-style runs.
+- **Custom harnesses** — domain-specific rules and judges.
+
+## Notebooks in this repo
+
+| Notebook | Tool | When to reach for it |
+|----------|------|---------------------|
+| `01_golden_set` | Manual + synthetic | Start here first; evaluation is only meaningful when the test set is explicit and repeatable. |
+| `02_retrieval_metrics` | Recall@k, nDCG, MRR | Measure how well retrieval finds relevant chunks |
+| `03_ragas` | RAGAS framework | Industry standard for RAG evaluation — faithfulness, relevance |
+| `04_deepeval` | DeepEval framework | RAGAS metrics + pytest, caching, dashboard integration |
+| `05_custom_harness` | Custom Python | Full control over metrics, domains, and evaluation logic |
 
 ## How to choose
 
@@ -18,16 +38,6 @@ graph TD
     E -->|Yes| E1[04 DeepEval — RAGAS metrics + pytest integration]
     F -->|Yes| F1[05 Custom Harness — build your own eval pipeline]
 ```
-
-## Tool summary
-
-| Notebook | Tool | When to reach for it |
-|----------|------|---------------------|
-| `01_golden_set` | Manual + synthetic | Start here first; evaluation is only meaningful when the test set is explicit and repeatable. |
-| `02_retrieval_metrics` | Recall@k, nDCG, MRR | Measure how well retrieval finds relevant chunks |
-| `03_ragas` | RAGAS framework | Industry standard for RAG evaluation — faithfulness, relevance |
-| `04_deepeval` | DeepEval framework | RAGAS metrics + pytest, caching, dashboard integration |
-| `05_custom_harness` | Custom Python | Full control over metrics, domains, and evaluation logic |
 
 ## Practical defaults
 

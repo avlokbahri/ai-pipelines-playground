@@ -1,6 +1,28 @@
 # Stage 04 — Embedding
 
-Convert text chunks into dense vector representations for semantic search. Each notebook goes deep on one approach so readers can evaluate tradeoffs without context switching.
+## What this stage means in RAG
+
+Embeddings map chunks into a vector space where **distance approximates semantic similarity**. The encoder choice fixes the geometry of retrieval: multilingual needs, long contexts, instruction-tuned query/passage pairs, and latency/storage tradeoffs all start here.
+
+## Technique landscape
+
+- **Small general encoders** — fast iteration and CPU-friendly baselines.
+- **Strong general-purpose bi-encoders** — default for many English corpora.
+- **Instruction-tuned models** — separate treatment of queries vs passages (E5-style).
+- **Long-context and multi-vector** — when documents exceed typical 512-token windows or need token-level late interaction (ColBERT-style demos).
+- **Optimization** — batching, quantization, caching for throughput and cost.
+
+## Notebooks in this repo
+
+| Notebook | Model | Dim | Size | When to reach for it |
+|----------|-------|:---:|:----:|---------------------|
+| `01_minilm` | all-MiniLM-L6-v2 | 384 | 80 MB | Fast prototyping, resource-constrained, baseline |
+| `02_bge` | bge-base-en-v1.5 | 768 | 438 MB | Best quality/size for English — production default |
+| `03_e5` | e5-base-v2 | 768 | 438 MB | Instruction-tuned, asymmetric query/passage encoding |
+| `04_nomic` | nomic-embed-text-v1.5 | 768 | 560 MB | Long documents (8192 tokens), Matryoshka dimensions |
+| `05_bge_m3` | bge-m3 | 1024 | 2.3 GB | Multilingual, hybrid dense+sparse, 100+ languages |
+| `06_colbert` | MaxSim-style (toy demo) | 128/tok | ~500 MB | Token-level matching pattern (teaching demo), higher storage cost |
+| `07_optimization` | — | — | — | Quantization, batching, caching — apply to any model |
 
 ## How to choose
 
@@ -25,18 +47,6 @@ graph TD
     D1 --> F
     E1 --> F
 ```
-
-## Model summary
-
-| Notebook | Model | Dim | Size | When to reach for it |
-|----------|-------|:---:|:----:|---------------------|
-| `01_minilm` | all-MiniLM-L6-v2 | 384 | 80 MB | Fast prototyping, resource-constrained, baseline |
-| `02_bge` | bge-base-en-v1.5 | 768 | 438 MB | Best quality/size for English — production default |
-| `03_e5` | e5-base-v2 | 768 | 438 MB | Instruction-tuned, asymmetric query/passage encoding |
-| `04_nomic` | nomic-embed-text-v1.5 | 768 | 560 MB | Long documents (8192 tokens), Matryoshka dimensions |
-| `05_bge_m3` | bge-m3 | 1024 | 2.3 GB | Multilingual, hybrid dense+sparse, 100+ languages |
-| `06_colbert` | MaxSim-style (toy demo) | 128/tok | ~500 MB | Token-level matching pattern (teaching demo), higher storage cost |
-| `07_optimization` | — | — | — | Quantization, batching, caching — apply to any model |
 
 ## Practical defaults
 
