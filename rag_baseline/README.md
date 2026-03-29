@@ -36,3 +36,7 @@ Stages run in order: documents are **ingested** and **parsed**, split into **chu
 ## Data flow (typical)
 
 Cached artifacts under `data/.cache/` connect stages (see each stage README). Large binaries stay out of git; manifests live under `data/manifests/` where applicable.
+
+## Glossary
+
+Cross-stage terms: [GLOSSARY.md](GLOSSARY.md).
