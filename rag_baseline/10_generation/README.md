@@ -1,6 +1,17 @@
 # Stage 10 — Generation
 
-Produce answers from assembled context using an LLM. Each notebook goes deep on one approach so readers can evaluate tradeoffs without context switching.
+## What this stage means in RAG
+
+Generation turns **retrieved context + user question** into a natural-language answer. The model does not “know” your private corpus unless it appears in context; choices here affect latency, cost, quality, and deployment constraints (local vs hosted, batching, quantization).
+
+## Technique landscape
+
+- **Local desktop runners** — fast setup for development and single-user use.
+- **Efficient local inference** — GGUF/llama.cpp-style stacks for constrained hardware.
+- **Throughput-oriented servers** — batched serving for many concurrent users.
+- **Remote APIs** — managed models when ops and peak quality matter more than self-hosting.
+
+Each notebook goes deep on one approach so readers can evaluate tradeoffs without context switching.
 
 ## How to choose
 

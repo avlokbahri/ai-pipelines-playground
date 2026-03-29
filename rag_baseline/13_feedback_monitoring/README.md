@@ -1,6 +1,17 @@
 # Stage 13 — Feedback & Monitoring
 
-Keep your RAG system healthy over time. Production systems drift — new documents, evolving queries, corrupted ingestions. Without continuous measurement, accuracy degrades silently. Each notebook goes deep on one approach so readers can evaluate tradeoffs without context switching.
+## What this stage means in RAG
+
+After launch, **data and usage change**. Monitoring tracks quality over time; drift detection catches embedding or query distribution shifts; user feedback and regression sweeps surface failures before they dominate traffic.
+
+## Technique landscape
+
+- **Time-windowed quality metrics** — same KPIs as evaluation, sliced by day/week.
+- **Drift** — embeddings and query statistics moving away from training baselines.
+- **Explicit feedback** — thumbs, corrections, or escalation signals.
+- **Scheduled regression** — golden-set runs on deploy or cron.
+
+Each notebook goes deep on one approach so readers can evaluate tradeoffs without context switching.
 
 ## How to choose
 

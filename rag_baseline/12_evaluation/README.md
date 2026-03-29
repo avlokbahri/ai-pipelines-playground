@@ -1,6 +1,18 @@
 # Stage 12 — Evaluation
 
-Measure retrieval quality and generation quality. Reliable improvement starts with clear measurement. Each notebook goes deep on one approach so readers can evaluate tradeoffs without context switching.
+## What this stage means in RAG
+
+Evaluation turns subjective “feels better” into **repeatable metrics**: fixed datasets, retrieval scores, and RAG-specific generation measures. It is how you know whether a chunking, embedding, or retrieval change actually helped.
+
+## Technique landscape
+
+- **Golden sets** — curated question–answer or question–document relevance pairs.
+- **Retrieval metrics** — recall@k, nDCG, MRR on labeled candidates.
+- **RAG frameworks** — RAGAS-style faithfulness and relevance bundles.
+- **Test integration** — harnesses that plug into CI-style runs.
+- **Custom harnesses** — domain-specific rules and judges.
+
+Each notebook goes deep on one approach so readers can evaluate tradeoffs without context switching.
 
 ## How to choose
 

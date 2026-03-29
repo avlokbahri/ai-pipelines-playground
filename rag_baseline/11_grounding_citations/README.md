@@ -1,6 +1,16 @@
 # Stage 11 — Grounding & Citations
 
-Tie answer claims to source chunks. Without this, RAG is just a fancier chatbot. Each notebook goes deep on one approach so readers can evaluate tradeoffs without context switching.
+## What this stage means in RAG
+
+Grounding makes answers **traceable to evidence**: citations, validation that references exist, and checks that claims stay faithful to context. Without it, users cannot audit failures and the system drifts toward unstoppable hallucination in high-stakes settings.
+
+## Technique landscape
+
+- **Inline citations** — require chunk or source IDs in the model output.
+- **Citation validation** — post-process to ensure links resolve to real passages.
+- **Faithfulness checks** — claim-level verification against retrieved context.
+
+Each notebook goes deep on one approach so readers can evaluate tradeoffs without context switching.
 
 ## How to choose
 

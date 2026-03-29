@@ -1,6 +1,18 @@
 # Stage 06 — Query Processing
 
-Transform user queries before retrieval to bridge the vocabulary gap between how users ask and how documents are written. Each notebook goes deep on one approach so readers can evaluate tradeoffs without context switching.
+## What this stage means in RAG
+
+Users rarely phrase questions like the underlying documents. Query processing **aligns the query representation with the indexed corpus** before retrieval: clearer text, hypothetical passages, multiple angles, or routing by intent. Skipping it often wastes top-k slots on irrelevant chunks.
+
+## Technique landscape
+
+- **Rewriting** — normalize noisy or underspecified user text.
+- **HyDE** — embed a synthetic “answer-shaped” passage to bridge vocabulary gaps.
+- **Multi-query** — retrieve against several reformulations and merge results.
+- **Step-back** — retrieve broader context before narrowing.
+- **Classification** — pick retrieval strategy per query type.
+
+Each notebook goes deep on one approach so readers can evaluate tradeoffs without context switching.
 
 ## How to choose
 

@@ -1,6 +1,18 @@
 # Stage 04 — Embedding
 
-Convert text chunks into dense vector representations for semantic search. Each notebook goes deep on one approach so readers can evaluate tradeoffs without context switching.
+## What this stage means in RAG
+
+Embeddings map chunks into a vector space where **distance approximates semantic similarity**. The encoder choice fixes the geometry of retrieval: multilingual needs, long contexts, instruction-tuned query/passage pairs, and latency/storage tradeoffs all start here.
+
+## Technique landscape
+
+- **Small general encoders** — fast iteration and CPU-friendly baselines.
+- **Strong general-purpose bi-encoders** — default for many English corpora.
+- **Instruction-tuned models** — separate treatment of queries vs passages (E5-style).
+- **Long-context and multi-vector** — when documents exceed typical 512-token windows or need token-level late interaction (ColBERT-style demos).
+- **Optimization** — batching, quantization, caching for throughput and cost.
+
+Each notebook goes deep on one approach so readers can evaluate tradeoffs without context switching.
 
 ## How to choose
 

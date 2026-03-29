@@ -1,6 +1,18 @@
 # Stage 03 — Text Chunking
 
-Split parsed text into retrieval-optimized chunks. Each notebook goes deep on one approach so readers can evaluate tradeoffs without context switching.
+## What this stage means in RAG
+
+Chunking defines the **atomic units of retrieval**. Too large: noise and wasted context window. Too small: concepts split across chunks and missed by embedding search. Overlap and boundaries directly affect recall@k and what the generator sees.
+
+## Technique landscape
+
+- **Fixed-size** — predictable and cheap; weak when semantics span window boundaries.
+- **Recursive / sentence-aware** — respects natural breaks before character limits.
+- **Semantic** — split when topic similarity shifts (good for unstructured prose).
+- **Hierarchical** — parent/child chunks for long structured documents.
+- **Metadata enrichment** — headings, dedup keys, and labels that improve filtering and display.
+
+Each notebook goes deep on one approach so readers can evaluate tradeoffs without context switching.
 
 ## How to choose
 

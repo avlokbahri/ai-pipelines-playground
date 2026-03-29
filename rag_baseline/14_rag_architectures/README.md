@@ -1,6 +1,17 @@
 # Stage 14 — End-to-End Pipelines
 
-Assemble the full RAG pipeline and explore advanced architectural patterns. Each notebook goes deep on one approach so readers can evaluate tradeoffs without context switching.
+## What this stage means in RAG
+
+Earlier stages isolate components. This stage **wires them into full systems** and explores patterns when naive retrieve → generate is not enough: self-correction, multi-step tool use, or graph-backed retrieval for relationship-heavy corpora.
+
+## Technique landscape
+
+- **Linear pipelines** — retrieve, optionally rerank, generate; simplest production baseline.
+- **Corrective / self-critique** — detect bad retrieval and retry with alternate queries or sources.
+- **Agentic loops** — planning and iterative retrieval for complex tasks.
+- **Graph-augmented** — combine vectors with explicit relations for entity-centric queries.
+
+Each notebook goes deep on one approach so readers can evaluate tradeoffs without context switching.
 
 ## How to choose
 

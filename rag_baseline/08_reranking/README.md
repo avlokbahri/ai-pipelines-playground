@@ -1,6 +1,17 @@
 # Stage 08 — Reranking
 
-Re-score top-k candidates with a more powerful model for higher precision. The single highest-leverage addition after hybrid search (+33-42% accuracy on benchmarks). Each notebook goes deep on one approach so readers can evaluate tradeoffs without context switching.
+## What this stage means in RAG
+
+Bi-encoder retrieval is fast but coarse. **Reranking** runs a slower, more accurate scorer (often cross-encoder or API reranker) on a short list so the final context contains the best passages. It trades latency for precision and is usually cheaper than enlarging k arbitrarily.
+
+## Technique landscape
+
+- **Cross-encoders** — joint query–passage scoring; strong precision, higher cost per pair.
+- **Multilingual rerankers** — same pattern with language coverage constraints.
+- **Hosted rerankers** — operational simplicity vs API cost.
+- **Late-interaction patterns** — token-level scoring demos with higher storage/compute profiles.
+
+Each notebook goes deep on one approach so readers can evaluate tradeoffs without context switching.
 
 ## How to choose
 

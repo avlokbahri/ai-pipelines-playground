@@ -1,6 +1,17 @@
 # Stage 02 — Document Parsing
 
-Extract structured text from raw documents. Each notebook goes deep on one approach so readers can evaluate tradeoffs without context switching.
+## What this stage means in RAG
+
+Parsing turns raw files (PDF, HTML, Office, scans) into **text and structure** the rest of the pipeline can chunk and embed. Poor extraction caps retrieval quality: layout errors, missed tables, and OCR mistakes become empty or misleading chunks.
+
+## Technique landscape
+
+- **PDF** — trade speed, dependencies, and table fidelity (lightweight extractors vs layout-aware models).
+- **Web** — main-article extraction vs full DOM control for bespoke sites.
+- **Office** — preserve headings and tables as records where possible.
+- **OCR** — classical engines for clean scans vs neural OCR for noise and multilingual text.
+
+Each notebook goes deep on one approach so readers can evaluate tradeoffs without context switching.
 
 ## How to choose
 
