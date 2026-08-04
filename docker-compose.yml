@@ -1,0 +1,48 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: projects/rag_langgraph/Dockerfile.backend
+    container_name: rag-langgraph-backend
+    env_file:
+      - .env
+    environment:
+      RAG_API_BASE_URL: http://backend:8000
+      RAG_OTEL_ENABLED: "true"
+      RAG_OTEL_COLLECTOR_ENDPOINT: http://phoenix:6006/v1/traces
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+    depends_on:
+      - phoenix
+
+  frontend:
+    build:
+      context: .
+      dockerfile: projects/rag_langgraph/Dockerfile.frontend
+    container_name: rag-langgraph-frontend
+    env_file:
+      - .env
+    environment:
+      RAG_API_BASE_URL: http://backend:8000
+    ports:
+      - "8501:8501"
+    volumes:
+      - .:/app
+    depends_on:
+      - backend
+
+  phoenix:
+    image: arizephoenix/phoenix:latest
+    container_name: rag-langgraph-phoenix
+    ports:
+      - "6006:6006"
+      - "4317:4317"
+    environment:
+      PHOENIX_WORKING_DIR: /mnt/data
+    volumes:
+      - phoenix-data:/mnt/data
+
+volumes:
+  phoenix-data:

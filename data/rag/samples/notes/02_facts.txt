@@ -1,0 +1,3 @@
+Demo facts for ingestion:
+- Chunking splits text into pieces the retriever can rank.
+- Embeddings turn chunks into vectors for similarity search.

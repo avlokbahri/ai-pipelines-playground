@@ -1,0 +1,9 @@
+[
+  {
+    "id": "flight_arxiv_attention",
+    "url": "https://arxiv.org/pdf/1706.03762v7.pdf",
+    "cache_filename": "flight_arxiv_attention.pdf",
+    "content_type": "application/pdf",
+    "description": "Vaswani et al., Attention Is All You Need — large PDF, downloaded on first run only (not stored in git)."
+  }
+]

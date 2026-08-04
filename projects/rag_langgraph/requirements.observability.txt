@@ -1,0 +1,3 @@
+opentelemetry-sdk>=1.30
+arize-phoenix-otel>=0.9
+openinference-instrumentation-langchain>=0.1.32
