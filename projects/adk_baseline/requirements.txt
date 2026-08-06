@@ -1,0 +1,9 @@
+# ADK baseline — install (from repo root or this folder):
+#   pip install -r adk_baseline/requirements.txt
+#
+# Use the base google-adk package only; do not add LiteLLM or extras that pull it.
+
+google-adk>=1.0,<2.0
+jupyter>=1.0.0
+ipykernel>=6.0.0
+python-dotenv>=1.0.0

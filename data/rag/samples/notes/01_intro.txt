@@ -1,0 +1,3 @@
+This file is part of the local corpus dump used by the ingestion notebook.
+
+Retrieval-augmented generation (RAG) answers questions using passages retrieved from your documents—not from the model’s training memory alone.

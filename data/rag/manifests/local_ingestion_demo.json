@@ -1,0 +1,22 @@
+[
+  {
+    "id": "pdf_pdfjs_hello",
+    "cache_filename": "ingest_pdfjs_helloworld.pdf",
+    "relative_source": "data/rag/samples/pdfs/pdfjs_helloworld.pdf"
+  },
+  {
+    "id": "web_sample_article",
+    "cache_filename": "ingest_sample_article.html",
+    "relative_source": "data/rag/samples/web/sample_article.html"
+  },
+  {
+    "id": "note_intro",
+    "cache_filename": "ingest_note_01_intro.txt",
+    "relative_source": "data/rag/samples/notes/01_intro.txt"
+  },
+  {
+    "id": "note_facts",
+    "cache_filename": "ingest_note_02_facts.txt",
+    "relative_source": "data/rag/samples/notes/02_facts.txt"
+  }
+]
