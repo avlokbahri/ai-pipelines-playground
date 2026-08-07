@@ -1,6 +1,6 @@
 # Sample corpus
 
-Committed files here are **local sources** for [`01_ingestion_sources`](../../../rag_baseline/01_ingestion_sources.ipynb). Loaders can copy them into `data/.cache/` using [`../manifests/local_ingestion_demo.json`](../manifests/local_ingestion_demo.json).
+Committed files here are **local sources** for [`01_ingestion_sources`](../../../docs/rag_architecture/01_ingestion_sources.ipynb). Loaders can copy them into `data/.cache/` using [`../manifests/local_ingestion_demo.json`](../manifests/local_ingestion_demo.json).
 
 | Folder | Contents |
 |:---|:---|

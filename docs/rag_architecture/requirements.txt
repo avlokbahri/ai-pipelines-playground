@@ -1,0 +1,44 @@
+# RAG baseline notebooks — install into the same environment as your Jupyter kernel:
+#   pip install -r requirements.txt
+#
+# Not every notebook imports every package below. Optional sections are commented;
+# uncomment for the chapters you run. Per-notebook "## Prerequisites" is authoritative.
+
+# --- Jupyter kernel (needed to execute .ipynb in most editors) ---
+jupyter
+ipykernel
+
+# --- Used across many chapters (embeddings, retrieval, similarity) ---
+numpy
+pandas
+requests
+sentence-transformers
+scikit-learn
+torch
+transformers
+einops
+faiss-cpu
+rank-bm25
+
+# --- Parsing & chunking (02, 03) ---
+pymupdf
+pypdf
+beautifulsoup4
+python-docx
+langchain-text-splitters
+nltk
+# --- Parsing notebook 02: HTML / tables / OCR (pip deps; OCR still needs system tesseract on PATH) ---
+pdfplumber
+trafilatura
+Pillow
+pytesseract
+
+# --- Indexing extras (05): uncomment the vector DB clients you run ---
+chromadb
+qdrant-client
+lancedb
+# psycopg[binary]
+# pgvector
+
+# --- Optional APIs (e.g. reranking in 08) ---
+# cohere

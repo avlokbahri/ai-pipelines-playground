@@ -1,6 +1,6 @@
 # RAG LangGraph
 
-Open-source, end-to-end RAG application scaffold inspired by the architecture in [`enterprise_rag_pipeline_arch.md`](../../enterprise_rag_pipeline_arch.md), but adapted for local development and provider flexibility.
+Open-source, end-to-end RAG application scaffold inspired by the architecture in [`docs/rag_architecture/README.md`](../../docs/rag_architecture/README.md), but adapted for local development and provider flexibility.
 
 ## What this project includes
 
@@ -15,7 +15,7 @@ Open-source, end-to-end RAG application scaffold inspired by the architecture in
 ## Design goals
 
 - Stay adaptable to different LLM providers
-- Preserve the main RAG lifecycle concerns from `rag_baseline/`
+- Preserve the main RAG lifecycle concerns from `docs/rag_architecture/`
 - Keep local development lightweight and reviewable
 - Prefer open-source or self-hostable components where practical
 

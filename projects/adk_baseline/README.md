@@ -57,7 +57,7 @@ Each numbered folder is one chapter: read its `README.md` for scope, then open t
 
 ## Related material in this repo
 
-- RAG lifecycle depth lives under [`rag_baseline/`](../rag_baseline/README.md). ADK grounding chapters complement that track; they do not replace it.
+- RAG lifecycle depth lives under [`docs/rag_architecture/`](../docs/rag_architecture/README.md). ADK grounding chapters complement that track; they do not replace it.
 
 ## See also
 
